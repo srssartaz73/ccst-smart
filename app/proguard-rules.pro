@@ -1,0 +1,2 @@
+-keep class com.srs.darkspace.ccstsmart.data.** { *; }
+-dontwarn android.graphics.pdf.**
