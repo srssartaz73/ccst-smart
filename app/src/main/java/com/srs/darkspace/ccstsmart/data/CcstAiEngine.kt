@@ -32,7 +32,7 @@ object CcstAiEngine {
     private const val PREF = "ccst_ai_prefs_v4f"
     private const val KEY_API = "gemini_api_key"
     private const val KEY_LANG = "preferred_ai_lang"
-    private val MODELS = listOf("gemini-2.0-flash", "gemini-1.5-flash")
+    private val MODELS = listOf("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite")
 
     val INDIAN_LANGUAGES = listOf(
         "Auto (Same as User)",
@@ -191,10 +191,11 @@ For Notice publish:
         var lastCode = 0
         for (model in MODELS) {
             try {
-                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey")
+                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
                 val conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                    setRequestProperty("x-goog-api-key", apiKey)
                     connectTimeout = 12000
                     readTimeout = 20000
                     doOutput = true
